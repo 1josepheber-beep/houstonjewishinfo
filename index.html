@@ -47,7 +47,7 @@
      5. NEWS STORIES:  Edit the <main class="news-center"> section
      6. JOB LISTINGS:  Edit job cards inside #jobs-hire and #jobs-seek
      7. RESOURCES:     Edit .resource-item entries in the left sidebar
-     8. ADS:           Replace .ad-placeholder divs with <img> tags or code
+     8. ADS:           Replace .promo-placeholder divs with <img> tags or code
      9. POLL:          Edit the poll question and options in .poll-box
     10. FOOTER:        Edit text at the bottom of the page
      ============================================================ -->
@@ -632,11 +632,11 @@
   .mw-row-label { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; }
 
   /* -- Advertisement Slots --
-     Replace the .ad-placeholder div content with:
+     Replace the .promo-placeholder div content with:
        <img src="your-ad-banner.jpg" alt="Advertiser Name" style="width:100%;border-radius:3px;">
-     Or paste an ad network embed code inside .ad-slot
+     Or paste an ad network embed code inside .promo-slot
   */
-  .ad-slot {
+  .promo-slot {
     background: var(--white);
     border: 1px dashed #ccc;
     border-radius: 4px;
@@ -644,7 +644,7 @@
     text-align: center;
     margin-bottom: 16px;
   }
-  .ad-label {
+  .promo-label {
     font-family: sans-serif;
     font-size: 9px;
     letter-spacing: .1em;
@@ -652,7 +652,7 @@
     color: #bbb;
     margin-bottom: 8px;
   }
-  .ad-placeholder {
+  .promo-placeholder {
     background: #f0f0f0;
     border-radius: 3px;
     display: flex;
@@ -664,7 +664,7 @@
     font-weight: 600;
     width: 100%;
   }
-  .ad-cta {
+  .promo-cta {
     display: block;
     margin-top: 8px;
     font-family: sans-serif;
@@ -676,7 +676,7 @@
     cursor: pointer;
     transition: color .15s;
   }
-  .ad-cta:hover { color: var(--navy); }
+  .promo-cta:hover { color: var(--navy); }
 
   /* -- Poll Box -- */
   .poll-box {
@@ -984,18 +984,18 @@
   }
 
   /* Hide mobile ad strip on desktop */
-  #mobile-ad-strip { display: none; }
+  #mobile-promo-strip { display: none; }
   /* Z Biltong between-stories ad: mobile only */
-  .zb-mobile-ad { display: none; }
-  .ad-only-mob { display: none; }
+  .zb-mobile-promo { display: none; }
+  .promo-only-mob { display: none; }
   /* Desktop in-feed ad strip — slightly narrower than a post card, ~100px tall */
-  .hji-feed-ad { margin: 16px 0; width: 100%; }
-  .hji-feed-ad a[data-ad-box] { margin: 0 !important; }
-  .hji-feed-ad a[data-ad-box] img { width: 100%; height: auto; display: block; }
-  .hji-feed-ad:empty { display: none; }
+  .hji-feed-promo { margin: 16px 0; width: 100%; }
+  .hji-feed-promo a[data-promo-box] { margin: 0 !important; }
+  .hji-feed-promo a[data-promo-box] img { width: 100%; height: auto; display: block; }
+  .hji-feed-promo:empty { display: none; }
 
   /* Mobile ad slots — between articles, hidden on desktop */
-  .mobile-ad-slot {
+  .mobile-promo-slot {
     display: none;
     width: 100%;
     background: var(--white);
@@ -1030,11 +1030,11 @@
     .mobile-weather { display: block !important; }
 
     /* Mobile ad strip */
-    #mobile-ad-strip { display: block !important; }
-    .mobile-ad-slot  { display: block !important; }
-    .zb-mobile-ad    { display: block !important; }
-    .ad-only-desk { display: none !important; }
-    .ad-only-mob  { display: block !important; }
+    #mobile-promo-strip { display: block !important; }
+    .mobile-promo-slot  { display: block !important; }
+    .zb-mobile-promo    { display: block !important; }
+    .promo-only-desk { display: none !important; }
+    .promo-only-mob  { display: block !important; }
 
     /* Shabbat strip on mobile — compact, centered, wraps cleanly */
     #shabbat-strip { padding: 0 !important; }
@@ -1629,9 +1629,9 @@
 </div>
 
 <!-- Advertise Modal -->
-<div class="modal-overlay" id="modal-ad">
+<div class="modal-overlay" id="modal-promo">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal('modal-ad')">×</button>
+    <button class="modal-close" onclick="closeModal('modal-promo')">×</button>
     <div id="ad-form-wrap">
       <div class="modal-title">Advertise with Us</div>
       <div class="modal-sub">Reach Houston's Jewish community. Our ad slots appear on every page of HJI.</div>
@@ -2104,7 +2104,7 @@
         <button type="button" class="cf-switch" id="cf-wsw" onclick="cfToggleWomen()" aria-pressed="false" aria-label="Toggle women's events"><i></i></button>
         <span>Women's events <span class="cf-muted">(off by default)</span></span>
       </div>
-      <div id="cf-ad-mazal"></div>
+      <div id="cf-promo-mazal"></div>
       <div id="cf-list"></div>
       <div class="pagination" id="cf-pager" style="display:none;">
         <button class="page-arrow" id="cf-prev" onclick="cfPage(-1)" disabled>&#8592; Previous</button>
@@ -2137,7 +2137,7 @@
       </div>
 
       <!-- Sidebar ads — UNLIMITED. In the Ads sheet set placement to right-sidebar-1, right-sidebar-2, right-sidebar-3 … (add as many as you like). They render here in number order; empty/inactive ones simply don't appear. -->
-      <div class="ad-managed" data-ad-area="right-sidebar"></div>
+      <div class="promo-managed" data-promo-area="right-sidebar"></div>
 
     </aside>
 
@@ -3213,10 +3213,10 @@
       +'.cf-dp-on #cf-list .article-headline:hover,.cf-dp-on #cf-cal .article-headline:hover{color:#B94218}';
       var s=document.createElement('style'); s.textContent=css; document.head.appendChild(s);
     })();
-    function adSlot(name){var id=(name==='mobile-1')?' id="mobile-ad-strip"':'';var cls=(name==='mobile-1')?'ad-managed':'zb-mobile-ad ad-managed';return '<div'+id+' class="'+cls+'" data-ad-slot="'+name+'"></div>';}
+    function adSlot(name){var id=(name==='mobile-1')?' id="mobile-promo-strip"':'';var cls=(name==='mobile-1')?'promo-managed':'zb-mobile-promo promo-managed';return '<div'+id+' class="'+cls+'" data-promo-slot="'+name+'"></div>';}
     /* Desktop in-feed ad strip — placements feed-1, feed-2 … in the Ads sheet. Desktop only. */
-    function feedSlot(name){return '<div class="hji-feed-ad ad-only-desk ad-managed" data-ad-slot="'+name+'"></div>';}
-    function mazalSlot(name){var n=String(name).replace('mazaltov-','');return '<div class="ad-managed ad-only-desk" data-ad-slot="mazaltov-'+n+'"></div><div class="ad-managed ad-only-mob" data-ad-slot="mazaltov-mobile-'+n+'" data-ad-fallback="mazaltov-'+n+'"></div>';}
+    function feedSlot(name){return '<div class="hji-feed-promo promo-only-desk promo-managed" data-promo-slot="'+name+'"></div>';}
+    function mazalSlot(name){var n=String(name).replace('mazaltov-','');return '<div class="promo-managed promo-only-desk" data-promo-slot="mazaltov-'+n+'"></div><div class="promo-managed promo-only-mob" data-promo-slot="mazaltov-mobile-'+n+'" data-promo-fallback="mazaltov-'+n+'"></div>';}
 
     function currentList(){
       var today=cfToday();
@@ -3310,7 +3310,7 @@
       var pages=Math.max(1,Math.ceil(arr.length/PER_PAGE));
       if(page>pages)page=pages; if(page<1)page=1;
       var slice=arr.slice((page-1)*PER_PAGE,page*PER_PAGE);
-      document.getElementById('cf-ad-mazal').innerHTML=(filter==='mazal')?mazalSlot('mazaltov-1'):'';
+      document.getElementById('cf-promo-mazal').innerHTML=(filter==='mazal')?mazalSlot('mazaltov-1'):'';
       var html='';
       if(!slice.length){html='<div class="cf-empty">Nothing here right now \u2014 check back soon.</div>';}
       else if(page===1){
@@ -3450,8 +3450,8 @@
     window.cfSetView=function(v){view=v;
       document.getElementById('cf-vlist').classList.toggle('on',v==='list');
       document.getElementById('cf-vcal').classList.toggle('on',v==='cal');
-      if(v==='cal'){document.getElementById('cf-list').style.display='none';document.getElementById('cf-pager').style.display='none';document.getElementById('cf-ad-mazal').style.display='none';document.getElementById('cf-cal').style.display='';cfRenderCal();}
-      else{document.getElementById('cf-cal').style.display='none';document.getElementById('cf-ad-mazal').style.display='';document.getElementById('cf-list').style.display='';renderList();}
+      if(v==='cal'){document.getElementById('cf-list').style.display='none';document.getElementById('cf-pager').style.display='none';document.getElementById('cf-promo-mazal').style.display='none';document.getElementById('cf-cal').style.display='';cfRenderCal();}
+      else{document.getElementById('cf-cal').style.display='none';document.getElementById('cf-promo-mazal').style.display='';document.getElementById('cf-list').style.display='';renderList();}
     };
 
     window.cfToggleWomen=function(){showWomen=!showWomen;var sw=document.getElementById('cf-wsw');sw.classList.toggle('on',showWomen);sw.setAttribute('aria-pressed',showWomen?'true':'false');page=1;if(view==='cal')cfRenderCal();else renderList();};
@@ -3469,7 +3469,7 @@
           view='list';
           document.getElementById('cf-vlist').classList.add('on'); document.getElementById('cf-vcal').classList.remove('on');
           document.getElementById('cf-cal').style.display='none';
-          document.getElementById('cf-ad-mazal').style.display='';
+          document.getElementById('cf-promo-mazal').style.display='';
           document.getElementById('cf-list').style.display='';
           renderList();
         });
@@ -3684,7 +3684,7 @@
           var trackName = String(d.advertiser || 'Advertisement').replace(/'/g, "\\'");
           var onclk = "try{if(typeof gtag==='function'){gtag('event','ad_click',{ad_name:'" + trackName + "',ad_placement:'" + placementName + "'});}}catch(e){}";
           return '<a href="' + (d.linkurl || '#') + '" target="_blank" rel="noopener" aria-label="' + alt + '" ' +
-                 'data-ad-box="' + placementName + '" data-ad-name="' + alt + '" onclick="' + onclk + '" ' +
+                 'data-promo-box="' + placementName + '" data-promo-name="' + alt + '" onclick="' + onclk + '" ' +
                  'style="display:block;margin:0 0 16px;border:1px solid #c8a882;border-radius:6px;overflow:hidden;text-decoration:none;">' +
                  '<img src="' + adImg(d.imageurl) + '" alt="' + alt + '" style="width:100%;height:auto;display:block;"></a>';
         }
@@ -3706,21 +3706,21 @@
         });
         Object.keys(byArea).forEach(function(a){ byArea[a].sort(function(x,y){ return x.order - y.order; }); });
         // AREA CONTAINERS — render EVERY ad assigned to the area, in number order (unlimited)
-        document.querySelectorAll('[data-ad-area]').forEach(function(cont) {
-          var area = cont.getAttribute('data-ad-area').toLowerCase().trim();
+        document.querySelectorAll('[data-promo-area]').forEach(function(cont) {
+          var area = cont.getAttribute('data-promo-area').toLowerCase().trim();
           var list = byArea[area] || [];
           cont.innerHTML = list.map(function(it){ return adBox(it.d, it.placement); }).join('');
         });
         // FIXED / INTERLEAVED SLOTS — one ad per exact placement (collapses if none)
-        document.querySelectorAll('[data-ad-slot]').forEach(function(el) {
-          var slot = el.getAttribute('data-ad-slot').toLowerCase().trim();
+        document.querySelectorAll('[data-promo-slot]').forEach(function(el) {
+          var slot = el.getAttribute('data-promo-slot').toLowerCase().trim();
           var d = byPlacement[slot];
-          if(!d){ var fb=el.getAttribute('data-ad-fallback'); if(fb)d=byPlacement[fb.toLowerCase().trim()]; }
-          el.innerHTML = d ? adBox(d, el.getAttribute('data-ad-slot')) : '';
+          if(!d){ var fb=el.getAttribute('data-promo-fallback'); if(fb)d=byPlacement[fb.toLowerCase().trim()]; }
+          el.innerHTML = d ? adBox(d, el.getAttribute('data-promo-slot')) : '';
         });
         // ad_view tracking for every rendered ad box
-        document.querySelectorAll('[data-ad-box]').forEach(function(b){
-          trackAdView(b, b.getAttribute('data-ad-name'), b.getAttribute('data-ad-box'));
+        document.querySelectorAll('[data-promo-box]').forEach(function(b){
+          trackAdView(b, b.getAttribute('data-promo-name'), b.getAttribute('data-promo-box'));
         });
       })
       .catch(function() { /* on any error, keep the built-in default ads */ });
