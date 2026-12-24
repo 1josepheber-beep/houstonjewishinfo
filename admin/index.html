@@ -1185,7 +1185,8 @@ var SETTINGS_CATS=[
   {id:'feed',label:'Feed',fields:[
     {key:'story_days',label:'Stories — hide from feed after (days)',type:'number',def:'30'},
     {key:'mazal_days',label:'Mazal Tov — hide after (days)',type:'number',def:'14'},
-    {key:'passing_days',label:'Passings — hide after (days)',type:'number',def:'14'}
+    {key:'passing_days',label:'Passings — hide after (days)',type:'number',def:'14'},
+    {key:'event_days',label:'Events — hide after the event date (days)',type:'number',def:'365'}
   ]},
   {id:'legal',label:'Legal Pages',fields:[
     {key:'privacy_content',label:'Privacy Policy content',type:'textarea',rich:true,def:"_Last updated: June 2, 2026_\n\n## 1. Introduction\n\nThis Privacy Policy explains how houstonjewishinfo.com (the \"Site\") handles information when you visit. We are committed to protecting your privacy and collecting only the minimal information needed to operate and improve the Site.\n\n## 2. Information We Collect\n\nWe do not require you to create an account or submit personal information to read the Site. We collect limited information automatically through analytics tools, including:\n\n- **Usage data:** pages visited, time spent on pages, referring website, and similar browsing activity.\n- **Device and technical data:** browser type, device type, operating system, and general (city/region-level) geographic location inferred from your IP address.\n\nWe do not knowingly collect names, email addresses, payment information, or other directly identifying personal information through the Site.\n\n## 3. Cookies and Analytics\n\nThe Site uses Google Analytics, a web analytics service provided by Google. Google Analytics uses cookies \u2014 small text files stored on your device \u2014 to help us understand how visitors use the Site. The information generated about your use of the Site is transmitted to and stored by Google.\n\nYou can control or disable cookies through your browser settings. You can also opt out of Google Analytics by installing the Google Analytics Opt-out Browser Add-on, available at [https://tools.google.com/dlpage/gaoptout](https://tools.google.com/dlpage/gaoptout).\n\nFor more on how Google uses data, see Google's Privacy Policy at [https://policies.google.com/privacy](https://policies.google.com/privacy).\n\n## 4. How We Use Information\n\nWe use the automatically collected information to:\n\n- Understand how visitors interact with the Site;\n- Monitor and improve content, performance, and usability;\n- Maintain the security and proper functioning of the Site.\n\nWe do not sell, rent, or trade your information.\n\n## 5. Sharing of Information\n\nWe do not share information with third parties except:\n\n- With service providers such as Google Analytics that process data on our behalf;\n- When required by law, legal process, or to protect our rights.\n\n## 6. Data Retention\n\nAnalytics data is retained according to the default retention settings of our analytics provider. We retain information only as long as necessary for the purposes described in this policy.\n\n## 7. Children's Privacy\n\nThe Site is not directed to children under 13, and we do not knowingly collect personal information from children under 13. If you believe a child has provided information to us, please contact us so we can address it.\n\n## 8. Your Choices\n\nYou can:\n\n- Disable or delete cookies through your browser settings;\n- Opt out of Google Analytics using the tool linked above;\n- Contact us with any questions about your information.\n\n## 9. Changes to This Policy\n\nWe may update this Privacy Policy from time to time. Changes will be posted on this page with an updated \"Last updated\" date. We encourage you to review it periodically.\n\n## 10. Contact\n\nIf you have questions about this Privacy Policy, contact us at [info@houstonjewishinfo.com](mailto:info@houstonjewishinfo.com)."},
@@ -1974,10 +1975,11 @@ function statusPill(v){
 
 /* ====================== FEED VISIBILITY INDICATOR ====================== */
 /* Mirrors the homepage feed rules: Stories hide 30 days after their date,
-   Mazal Tov & Passings 14 days, Events hide once the date passes.
+   Mazal Tov & Passings 14 days, Events 365 days after the event date.
+   Every one of those is overridden by its own number in Settings.
    An item must have Status "active" to appear in the feed at all. */
-var FEED_WINDOWS = { 'Stories':30, 'MazalTov':14, 'Passings':14, 'Events':'event' };
-var FEED_DAYS_KEY = { 'Stories':'story_days', 'MazalTov':'mazal_days', 'Passings':'passing_days' };
+var FEED_WINDOWS = { 'Stories':30, 'MazalTov':14, 'Passings':14, 'Events':365 };
+var FEED_DAYS_KEY = { 'Stories':'story_days', 'MazalTov':'mazal_days', 'Passings':'passing_days', 'Events':'event_days' };
 function feedWindow(key){ var base=FEED_WINDOWS[key]; if(base===undefined||base==='event')return base; var sk=FEED_DAYS_KEY[key]; if(sk&&S.settingsMap&&S.settingsMap[sk]){ var raw=S.settingsMap[sk]; var rv=(raw&&raw.value!=null)?raw.value:raw; var v=parseInt(rv,10); if(!isNaN(v)&&v>0)return v; } return base; }
 function parseAdminDate(s){
   s=String(s||'').trim(); if(!s)return null;
@@ -2008,8 +2010,7 @@ function feedRowState(row,key){
 }
 function feedNote(key){
   var w=feedWindow(key); if(w===undefined)return '';
-  var txt=(w==='event')?'Hides from the feed <b>once the date passes</b> — then stays searchable.'
-    :'Hides from the feed <b>'+w+' days</b> after the date — then stays searchable.';
+  var txt='Hides from the feed <b>'+w+' days</b> after the date — then stays searchable.';
   return '<div class="feednote">⏳ '+txt+'</div>';
 }
 function buildRow(row,showCols,statusCol){

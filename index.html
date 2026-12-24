@@ -2538,7 +2538,7 @@
     /* ===== Admin-driven settings (feed hide-windows + homepage popup) =====
        Defaults are baked in so the page NEVER waits on the Settings tab.
        A Settings tab (columns: Key | Value) simply overrides them. */
-    var HJI_SETTINGS={storyDays:30,mazalDays:14,passingDays:14,popup:null,commentsPaused:false,detailPanelOn:true};
+    var HJI_SETTINGS={storyDays:30,mazalDays:14,passingDays:14,eventDays:365,popup:null,commentsPaused:false,detailPanelOn:true};
     function applySettings(rows){
       var map={};
       (rows||[]).forEach(function(r){var k=((r.key||'')+'').trim().toLowerCase();if(k)map[k]=(r.value!=null?(''+r.value):'');});
@@ -2546,6 +2546,7 @@
       HJI_SETTINGS.storyDays=num('story_days',30);
       HJI_SETTINGS.mazalDays=num('mazal_days',14);
       HJI_SETTINGS.passingDays=num('passing_days',14);
+      HJI_SETTINGS.eventDays=num('event_days',365);   /* events used to vanish the day after; now they linger like the rest */
       var cp=(map['comments_paused']||'').trim().toLowerCase();
       HJI_SETTINGS.commentsPaused=(cp==='yes'||cp==='on'||cp==='true'||cp==='1');
       var dp=(map['detail_panel_on']!=null?(''+map['detail_panel_on']):'').trim().toLowerCase();
@@ -3222,6 +3223,12 @@
       var mazalCutoff=new Date(today.getTime()-HJI_SETTINGS.mazalDays*86400000); /* Mazal Tov hide window (admin Settings, default 14) */
       var newsCutoff=new Date(today.getTime()-HJI_SETTINGS.storyDays*86400000); /* Stories hide window (admin Settings, default 30) */
       var passingCutoff=new Date(today.getTime()-HJI_SETTINGS.passingDays*86400000); /* Passings hide window (admin Settings, default 14) */
+      /* Events used to be filtered on date>=today, so an event disappeared the
+         morning after it happened and there was no way to keep it up. It now
+         gets the same kind of window as everything else (admin Settings,
+         default 365). The SORT is untouched: an event still climbs the feed as
+         it approaches, tops it on the day, then falls into the past pile. */
+      var eventCutoff=new Date(today.getTime()-HJI_SETTINGS.eventDays*86400000);
       /* Read ?find= straight from the URL rather than relying on window.__cfReveal,
          which is set by a script further down the page. If the feed renders first,
          that variable is still empty and the item gets filtered out — which is why
@@ -3247,8 +3254,8 @@
         if(filter==='news')return x.type==='news'&&(!x.date||x.date>=newsCutoff||rv(x));
         if(filter==='mazal')return x.type==='mazal'&&(!x.date||x.date>=mazalCutoff||rv(x));
         if(filter==='passing')return x.type==='passing'&&(!x.date||x.date>=passingCutoff||rv(x));
-        if(filter==='event')return x.type==='event'&&(!x.date||x.date>=today||rv(x));
-        if(x.type==='event')return (!x.date||x.date>=today||rv(x));
+        if(filter==='event')return x.type==='event'&&(!x.date||x.date>=eventCutoff||rv(x));
+        if(x.type==='event')return (!x.date||x.date>=eventCutoff||rv(x));
         if(x.type==='mazal')return (!x.date||x.date>=mazalCutoff||rv(x));
         if(x.type==='news')return (!x.date||x.date>=newsCutoff||rv(x));
         if(x.type==='passing')return (!x.date||x.date>=passingCutoff||rv(x));
@@ -3263,8 +3270,14 @@
         /* When two posts share a date, the one added LAST to the sheet wins the top
            spot — so several posts on the same day read newest-first, like the feed. */
         function tie(x,y){ var xr=(x._row==null?0:x._row), yr=(y._row==null?0:y._row); return yr-xr; }
-        if(filter==='event')return (at-bt) || tie(a,b);
         function bk(t){return t>=tomorrow?1:(t<today?2:0);}
+        /* Events tab: today first, then upcoming soonest-first, then the ones
+           that have been and gone at the bottom, most recent of those first.
+           Before events could linger this was a plain oldest-first sort, which
+           would now put last year's events above tonight's. */
+        if(filter==='event'){ var ae=bk(at), be=bk(bt);
+          if(ae!==be)return ae-be;
+          return (ae===2 ? (bt-at) : (at-bt)) || tie(a,b); }
         var ab=bk(at), bb=bk(bt);
         if(ab!==bb)return ab-bb;
         if(ab===0)return (bt-at) || tie(a,b);
